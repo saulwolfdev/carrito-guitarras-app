@@ -6,7 +6,7 @@ export default function Guitar({guitar,addToCard}) {
         <div className="col-md-6 col-lg-4 my-4 row align-items-center">
             <div className="col-4">
                 <img className="img-fluid"
-                    src={`./public/img/${image}.jpg`}
+                    src={`/img/${image}.jpg`}
                     alt={`es la imagen de una guitarra llamada : ${name}`}
                    />
             </div>
@@ -24,14 +24,3 @@ export default function Guitar({guitar,addToCard}) {
         </div>
     )
 }
-
-
-            {/*<div id={id}>
-            <img src={`./img/${image}.jpg`}/>
-            <h5>{name}</h5>
-            <small>{price}</small>
-            <p>{description}</p>
-            <button
-            onClick={()=>addToCard(guitar)}
-            >Arregrar carrito</button>
-        </div> */}

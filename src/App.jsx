@@ -4,15 +4,26 @@ import Guitar from "./components/Guitar";
 import Footer from './components/Footer';
 import { db } from "./components/data/db";
 function App() {
+  
+  const initialCart=()=>{
+    const localStorageCart=localStorage.getItem("cart")
+    return localStorageCart?JSON.parse(localStorageCart):[]
+  }
 
   const [data, setData] = useState(db);
 
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState(initialCart);
 
   //item lo usamos como parametro generico
 
 const MAX_ITEMS=5;
 const MIN_ITEMS=1;
+
+
+useEffect(()=>{
+    localStorage.setItem("cart",JSON.stringify(cart))
+},[cart])
+
 
   function addToCard(item){
     const itemExist=cart.findIndex((guitar)=>guitar.id===item.id)
@@ -25,6 +36,7 @@ const MIN_ITEMS=1;
       item.quantity=1
       setCart([...cart,item])
     }
+    
   }
 
 function removeFromCart(id){
@@ -64,6 +76,7 @@ function increaseQuantity(id){
 function clearCart(){
   setCart([])
 }
+
 
   return (
     <>
