@@ -17,7 +17,7 @@ export default function Guitar({guitar,addToCard}) {
                 <button
                     type="button"
                     className="btn btn-dark w-100"
-                    pointer
+                  
                     onClick={()=>addToCard(guitar)}
                 >AGREGAR AL CARRITO</button>
             </div>
